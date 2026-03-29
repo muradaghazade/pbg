@@ -1,0 +1,11 @@
+from django.urls import path
+from core.views import *
+
+app_name = 'core'
+
+urlpatterns = [
+    path('', index, name='index'),
+    path('users/', users, name='users'),
+    path('detail/', detail, name='detail'),
+    path('success/', success, name='success'),
+]

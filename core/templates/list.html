@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registered Users List</title>
+    <style>
+        /* Base styles and reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .page-container {
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .page-container h2 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 24px;
+        }
+
+        /* Container-based List Structure */
+        .user-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px; /* Space between rows */
+        }
+
+        .user-row {
+            display: grid;
+            /* 4 columns: Name gets a bit more space, then email, phone, and status */
+            grid-template-columns: 1.5fr 1.5fr 1.2fr 1fr;
+            align-items: center;
+            background-color: #ffffff;
+            padding: 16px 24px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .user-row:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Highlighted Row (from wireframe) */
+        .user-row.highlighted {
+            background-color: #eff6ff; /* Soft blue */
+            border-left: 4px solid #3b82f6; /* Accent border to make it pop */
+        }
+
+        /* Typography for grid items */
+        .user-name {
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .user-email, .user-phone {
+            color: #4b5563;
+            font-size: 15px;
+        }
+
+        /* Status Badges */
+        .status-container {
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .badge {
+            padding: 6px 12px;
+            border-radius: 999px; /* Pill shape */
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge.pending {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge.approved {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge.declined {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* Responsive Design for Mobile */
+        @media (max-width: 768px) {
+            .user-row {
+                grid-template-columns: 1fr; /* Stack everything in one column */
+                gap: 8px;
+                padding: 20px;
+            }
+            
+            .user-name {
+                font-size: 18px;
+                margin-bottom: 4px;
+            }
+
+            .status-container {
+                margin-top: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-container">
+        <h2>See all Registered Users</h2>
+        
+        <div class="user-list">
+            {% for user in users %}
+            <div class="user-row">
+                <div class="user-name">{{user.first_name}} {{user.last_name}}</div>
+                <div class="user-email">{{user.email}}</div>
+                <div class="user-phone">{{user.phone}}</div>
+                <div class="status-container">
+                    {% if user.status == 'Approved' %}
+                    <span class="badge approved">{{user.status}}</span>
+                    {% elif user.status == 'Declined' %}
+                    <span class="badge declined">{{user.status}}</span>
+                    {% endif %}
+                    <span class="badge pending">{{user.status}}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</body>
+</html>
