@@ -130,19 +130,23 @@
         
         <div class="user-list">
             {% for user in users %}
-            <div class="user-row">
-                <div class="user-name">{{user.first_name}} {{user.last_name}}</div>
-                <div class="user-email">{{user.email}}</div>
-                <div class="user-phone">{{user.phone}}</div>
-                <div class="status-container">
-                    {% if user.status == 'Approved' %}
-                    <span class="badge approved">{{user.status}}</span>
-                    {% elif user.status == 'Declined' %}
-                    <span class="badge declined">{{user.status}}</span>
-                    {% endif %}
-                    <span class="badge pending">{{user.status}}</span>
+            <a href="{% url 'core:detail' user.id %}" style="outline: none; text-decoration: none;">
+                <div class="user-row">
+                    <div class="user-name">{{user.first_name}} {{user.last_name}}</div>
+                    <div class="user-email">{{user.email}}</div>
+                    <div class="user-phone">{{user.phone}}</div>
+                    <div class="status-container">
+                        {% if user.status == 'Approved' %}
+                        <span class="badge approved">{{user.status}}</span>
+                        {% elif user.status == 'Declined' %}
+                        <span class="badge declined">{{user.status}}</span>
+                        {% else %}
+                        <span class="badge pending">{{user.status}}</span>
+                        {% endif %}
+                    </div>
                 </div>
-            </div>
+
+            </a>
             {% endfor %}
         </div>
     </div>

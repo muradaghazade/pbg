@@ -139,28 +139,28 @@
 <body>
 
     <div class="detail-card">
-        <h1 class="user-name">Murad Aghazada</h1>
+        <h1 class="user-name">{{user.first_name}} {{user.last_name}}</h1>
         
         <div class="info-group">
             <span class="info-label">Email:</span>
-            <span class="info-value">m@gmail.com</span>
+            <span class="info-value">{{user.email}}</span>
         </div>
         
         <div class="info-group">
             <span class="info-label">Phone:</span>
-            <span class="info-value">055-555-55-55</span>
+            <span class="info-value">{{user.phone}}</span>
         </div>
 
         <div class="message-section">
             <span class="message-label">Message:</span>
             <div class="message-content">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+                {{user.message}}
             </div>
         </div>
 
         <div class="action-buttons">
-            <button class="btn btn-accept">Accept</button>
-            <button class="btn btn-decline">Decline</button>
+            <a href="{% url 'core:approve' user.id %}" class="btn btn-accept">Accept</a>
+            <a href="{% url 'core:decline' user.id %}" class="btn btn-decline">Decline</a>
         </div>
     </div>
 

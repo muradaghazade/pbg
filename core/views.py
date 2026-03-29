@@ -16,8 +16,22 @@ def users(request):
     users = User.objects.order_by('-id')
     return render(request, 'list.html', {'users': users})
 
-def detail(request):
-    return render(request, 'detail.html')
+def detail(request, id):
+    user = User.objects.get(id=id)
+    context = {'user': user}
+    return render(request, 'detail.html',context)
 
 def success(request):
     return render(request, 'success.html')
+
+def approve(request,id):
+    user = User.objects.get(id=id)
+    user.status = 'Approved'
+    user.save()
+    return redirect('core:users')
+
+def decline(request,id):
+    user = User.objects.get(id=id)
+    user.status = 'Declined'
+    user.save()
+    return redirect('core:users')
