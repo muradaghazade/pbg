@@ -35,3 +35,15 @@ def decline(request,id):
     user.status = 'Declined'
     user.save()
     return redirect('core:users')
+
+def make_admin(request,id):
+    user = User.objects.get(id=id)
+    user.role = 'Admin'
+    user.save()
+    return redirect('core:detail', id=id)
+
+def make_user(request,id):
+    user = User.objects.get(id=id)
+    user.role = 'User'
+    user.save()
+    return redirect('core:detail', id=id)

@@ -53,12 +53,24 @@
         .info-label {
             color: #6b7280;
             font-weight: 500;
-            width: 80px; /* Fixed width to align values */
+            width: 80px; 
         }
 
         .info-value {
             color: #1f2937;
             font-weight: 600;
+        }
+
+        /* Role Badge */
+        .role-badge {
+            background-color: #e0f2fe;
+            color: #0369a1;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         /* Message Block */
@@ -89,6 +101,7 @@
             display: flex;
             gap: 16px;
             margin-top: 40px;
+            flex-wrap: wrap; 
         }
 
         .btn {
@@ -99,27 +112,114 @@
             cursor: pointer;
             transition: all 0.2s ease;
             border: none;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
         }
 
         .btn-accept {
-            background-color: #10b981; /* Emerald Green */
+            background-color: #10b981; 
             color: white;
             box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2);
+            flex: 1;
         }
 
         .btn-accept:hover {
             background-color: #059669;
             transform: translateY(-1px);
+            box-shadow: 0 4px 6px rgba(16, 185, 129, 0.3);
         }
 
         .btn-decline {
-            background-color: #fee2e2; /* Light Red */
+            background-color: #fee2e2; 
             color: #b91c1c;
+            flex: 1;
         }
 
         .btn-decline:hover {
             background-color: #fecaca;
             color: #991b1b;
+        }
+
+        /* Custom Dropdown Styling */
+        .custom-select-wrapper {
+            position: relative;
+            margin-top: 16px;
+            width: 100%;
+            user-select: none;
+        }
+
+        .custom-select-trigger {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 15px;
+            font-weight: 500;
+            color: #374151;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            background-color: #f9fafb;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .custom-select-trigger svg {
+            width: 18px;
+            height: 18px;
+            stroke: #6b7280;
+            transition: transform 0.3s ease;
+        }
+
+        .custom-select-wrapper.open .custom-select-trigger {
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+            background-color: #ffffff;
+        }
+
+        .custom-select-wrapper.open .custom-select-trigger svg {
+            transform: rotate(180deg);
+        }
+
+        .custom-options {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            right: 0;
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.2s ease;
+            z-index: 50;
+            overflow: hidden;
+        }
+
+        .custom-select-wrapper.open .custom-options {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .custom-option {
+            padding: 12px 16px;
+            font-size: 15px;
+            color: #374151;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .custom-option:hover {
+            background-color: #f3f4f6;
+            color: #111827;
+        }
+
+        .custom-option:not(:last-child) {
+            border-bottom: 1px solid #f3f4f6;
         }
 
         /* Responsive */
@@ -129,6 +229,7 @@
             }
             .action-buttons {
                 flex-direction: column;
+                gap: 12px;
             }
             .btn {
                 width: 100%;
@@ -151,6 +252,11 @@
             <span class="info-value">{{user.phone}}</span>
         </div>
 
+        <div class="info-group">
+            <span class="info-label">Role:</span>
+            <span class="info-value role-badge">{{user.role|default:"User"}}</span>
+        </div>
+
         <div class="message-section">
             <span class="message-label">Message:</span>
             <div class="message-content">
@@ -162,6 +268,53 @@
             <a href="{% url 'core:approve' user.id %}" class="btn btn-accept">Accept</a>
             <a href="{% url 'core:decline' user.id %}" class="btn btn-decline">Decline</a>
         </div>
+        
+        <div class="custom-select-wrapper" id="roleDropdown">
+            <div class="custom-select-trigger">
+                <span>Change User Role...</span>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+            </div>
+            <div class="custom-options">
+                <div class="custom-option" data-value="{% url 'core:make_admin' user.id %}">Make Admin</div>
+                <div class="custom-option" data-value="{% url 'core:make_user' user.id %}">Make User</div>
+            </div>
+        </div>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                const wrapper = document.getElementById('roleDropdown');
+                const trigger = wrapper.querySelector('.custom-select-trigger');
+                const options = wrapper.querySelectorAll('.custom-option');
+
+                // Toggle dropdown open/close
+                trigger.addEventListener('click', function() {
+                    wrapper.classList.toggle('open');
+                });
+
+                // Handle option selection
+                options.forEach(option => {
+                    option.addEventListener('click', function() {
+                        const actionUrl = this.getAttribute('data-value');
+                        if (actionUrl) {
+                            // Optional: Update text before redirecting
+                            trigger.querySelector('span').textContent = this.textContent;
+                            
+                            // Redirect to the Django URL
+                            window.location.href = actionUrl;
+                        }
+                    });
+                });
+
+                // Close dropdown when clicking outside
+                window.addEventListener('click', function(e) {
+                    if (!wrapper.contains(e.target)) {
+                        wrapper.classList.remove('open');
+                    }
+                });
+            });
+        </script>
     </div>
 
 </body>
